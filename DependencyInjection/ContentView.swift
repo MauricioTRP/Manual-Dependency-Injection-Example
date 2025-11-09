@@ -6,19 +6,29 @@
 //
 
 import SwiftUI
+import Foundation
 
 struct ContentView: View {
+    @State private var vm: ViewModel
+    
+    init(repo: PostsRepositoryProtocol) {
+        vm = .init(repo: repo)
+    }
+    
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Text("Jelou")
+            List(vm.posts, id: \.id) { post in
+                Text(post.title)
+            }
         }
         .padding()
     }
 }
 
 #Preview {
-    ContentView()
+    let appContainer = AppContainer.default()
+    
+    ContentView(repo: appContainer.postsRepository)
 }
+

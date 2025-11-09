@@ -9,9 +9,11 @@ import SwiftUI
 
 @main
 struct DependencyInjectionApp: App {
+    let appContainer = AppContainer.default()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(repo: appContainer.postsRepository)
         }
     }
 }
